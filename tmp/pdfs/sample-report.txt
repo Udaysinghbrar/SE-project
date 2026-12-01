@@ -1,0 +1,365 @@
+--- PAGE 1 ---
+UCS503 – Software Engineering Lab
+Autonomous AI-Driven SRE Log Triage &
+Incident Management System
+High-Throughput Telemetry Ingestion, Cryptographic
+Deduplication, and LLM Root Cause Analysis
+UCS 503 Software Engineering Project Report
+End-Semester Evaluation
+Submitted by:
+Arnav 1024160011
+Siddharth Chandra 1024160018
+Arshit Bansal 1024160020
+BE Third Year, CSE
+Group No: 2
+Submitted to:
+Dr. Jeelani Asif
+Computer Science and Engineering Department
+TIET, Patiala
+November 2026
+--- PAGE 2 ---
+Chapter 1
+Project Selection Phase
+1.1 Software Bid
+Problem Statement.Modern cloud-native systems and distributed microservice architectures
+generate millions of unstructured log events and multi-line stack traces during cascading out-
+ages. Site Reliability Engineers (SREs) and on-call developers suffer from acute alert fatigue,
+spending critical minutes manually querying log aggregators, grouping repetitive exceptions,
+and correlating root causes across decoupled services. Existing rule-based parsers fail on novel
+runtime errors, while naive invocation of Large Language Models (LLMs) per log event intro-
+duces high inference latency, rate-limit bottlenecks, and prohibitive operational costs.
+Proposed Solution.The Autonomous AI-Driven SRE Log Triage & Incident Management
+System is an intelligent observability and automated triage platform that streamlines incident
+response through:
+•Asynchronous Ingestion Gateway:A non-blocking FastAPI REST gateway (POST /api/v1/logs)
+that validates incoming log schemas via Pydantic without stalling upstream microservices.
+•Deterministic SHA-256 Deduplication:Normalization of error messages and stack traces
+into cryptographic SHA-256 signatures to identify duplicate failures immediately.
+•Zero-Inference Signature Caching:An in-memory / Redis-compatible key-value lookup
+layer that resolves recurring error signatures in sub-10 ms, bypassing redundant LLM in-
+ference.
+•Autonomous AI Root Cause Analysis (RCA):Non-blocking background workers that
+query low-latency Groq LLM endpoints to synthesize structured JSON diagnostics (root
+cause, affected component, severity, and code remediation).
+•Real-Time SRE Telemetry Dashboard & Alerting:A live-polling Tailwind CSS web
+interface with session authentication, lifecycle management (Open→Investigating→
+Resolved), and Slack/Discord webhook alerts.
+Scope of Work.
+• Non-blocking ingestion of structured JSON telemetry logs across distributed services (auth-service,
+payment-service,order-service,inventory-service).
+• Strict payload schema validation and rejection of malformed requests with HTTP 422 re-
+sponses.
+• Stack trace normalization (stripping dynamic memory addresses, timestamps, and request
+1
+--- PAGE 3 ---
+UCS503 – Software Engineering Lab AI-Driven SRE Log Triage
+IDs) and deterministic SHA-256 signature generation.
+• Cache-aside lookup strategy separating unique incidents (cache misses) from recurring cas-
+cade storms (cache hits).
+• Background LLM inference via the Groq SDK with regex sanitization to guarantee clean
+JSON extraction.
+• Relational persistence of incidents, diagnostic payloads, and audit timestamps using SQLAlchemy
+ORM and SQLite.
+• Automated multi-channel webhook notifications (Slack/Discord) forHIGHandCRITICAL
+severity incidents with alert suppression.
+• Authenticated web command center with 3-second client-side polling, search/status filter-
+ing, and interactive incident state transitions.
+1.2 Project Overview
+Project:Autonomous AI-Driven SRE Log Triage & Incident Management System.
+The system acts as an intelligent ingestion and diagnostic barrier between production microser-
+vices and on-call engineering teams. Rather than flooding human operators with thousands of
+identical raw exceptions, the platform groups identical traces cryptographically, invokes AI in-
+ference exactly once per unique failure signature, and surfaces actionable remediation guidance
+on a live dashboard.
+Objectives.
+• Achieve high-throughput, non-blocking log ingestion (≥150 req/s) without degrading up-
+stream microservice response times.
+• Eliminate redundant LLM API calls through deterministic SHA-256 signature caching,
+achieving sub-10 ms triage resolution on cache hits.
+• Provide structured, human-readable root cause explanations and code fixes alongside auto-
+mated severity classification.
+• Deliver real-time SLA telemetry (total logs ingested, active vs. resolved queues, cache
+hit/miss ratios) to on-call SREs.
+Users and External Systems.The platform interacts with four primary actors and external
+systems (Table 1.1).
+2
+--- PAGE 4 ---
+UCS503 – Software Engineering Lab AI-Driven SRE Log Triage
+Table 1.1:System actors and external interfaces
+Actor / System Main Responsibilities
+Microservices / Log Sources Emit structured JSON log payloads (INFO,WARNING,ERROR,
+CRITICAL) with stack traces to the ingestion gateway.
+Software Engineer / SRE Authenticates into the web dashboard, monitors live telemetry met-
+rics, inspects AI RCA diagnoses, filters incidents, and updates inci-
+dent states (Open→Investigating→Resolved).
+LLM Service (Groq API) Receives sanitized error contexts on cache misses and returns struc-
+tured JSON containing root cause, affected module, severity, and
+remediation steps.
+Alert Channels (Slack / Discord) Receive formatted webhook notifications when critical or high-
+severity incidents are detected.
+3
+--- PAGE 5 ---
+Chapter 2
+Analysis Phase
+2.1 Use Cases
+Figure 2.1 illustrates the four external actors and their system interactions. Microservices trig-
+ger log ingestion, which includes parsing, normalization, SHA-256 deduplication, and per-
+sistence. On-call SREs inspect live logs, search and filter incidents, review AI RCA reports,
+monitor error rates, and transition incident states.
+Figure 2.1:AI-Powered Log Analysis & Incident Triage System – Use Case Diagram
+4
+--- PAGE 6 ---
+UCS503 – Software Engineering Lab AI-Driven SRE Log Triage
+2.2 Activity and Swimlane Diagram
+Figure 2.2 traces the end-to-end execution flow across three swimlanes: Microservices / Engi-
+neer Client, Ingestion & Processing Layer, and AI Triage, Persistence & Alerting. Incoming
+payloads undergo Pydantic schema validation;INFOandWARNINGlogs increment telemetry
+counters directly, whereasERRORandCRITICALpayloads undergo stack trace normalization,
+SHA-256 hashing, cache lookup, background Groq inference (on cache miss), SQLite persis-
+tence, and webhook alerting.
+Figure 2.2:End-to-End Incident Triage Flow – UML Activity and Swimlane Diagram
+5
+--- PAGE 7 ---
+UCS503 – Software Engineering Lab AI-Driven SRE Log Triage
+2.3 Data Flow Diagrams
+2.3.1 DFD Level 0 – System Context Diagram
+The Level 0 context diagram (Figure 2.3) models the entire platform as a single central process
+exchanging raw log streams with Microservices, diagnostic queries with the LLM Service,
+incident alerts with Slack/Discord, and live telemetry/status updates with the Software Engineer
+/ SRE.
+Figure 2.3:DFD Level 0 – System Context Diagram
+2.3.2 DFD Level 1 – Major Internal Processes
+Level 1 (Figure 2.4) decomposes the platform into six core processes: Log Ingestion (P1), Log
+Processing & Deduplication (P2), Storage & Indexing (P3), AI Triage & RCA (P4), Incident
+Management (P5), and Dashboard & Alerting (P6), interacting with persistent data stores and
+the cache layer (D1–D3).
+Figure 2.4:DFD Level 1 – Major Internal Processes
+6
+--- PAGE 8 ---
+UCS503 – Software Engineering Lab AI-Driven SRE Log Triage
+2.3.3 DFD Level 2 – AI Triage and Root Cause Analysis (Process P4)
+Level 2 (Figure 2.5) expands Process P4 into eight fine-grained sub-processes (P4.1–P4.8):
+detecting critical errors, generating SHA-256 error signatures, querying the cache (D3), dis-
+patching cache misses to the LLM service, generating structured RCA reports and remediation
+suggestions, caching the analysis, and forwarding updates to Incident Management.
+Figure 2.5:DFD Level 2 – AI Triage & Root Cause Analysis (Process P4)
+7
+--- PAGE 9 ---
+UCS503 – Software Engineering Lab AI-Driven SRE Log Triage
+2.4 Core Workflows and Business Rules
+Table 2.1 summarizes the core functional workflows, enforced business rules, and verifying
+integration tests.
+Table 2.1:Core workflows, business rules, and verifying test cases
+Workflow Actors Rule Enforced Test
+Log Ingestion &
+Validation
+Microservices,
+Ingestion
+Gateway
+Incoming JSON payloads must satisfy theLogPayload
+Pydantic schema. Valid logs return HTTP 200/202 im-
+mediately; malformed logs return HTTP 422 without
+crashing the server.
+TC-01, TC-02
+Non-Blocking
+Background
+Triage
+Ingestion
+Gateway,
+Background
+Worker
+ERRORandCRITICALpayloads are delegated to
+FastAPIBackgroundTasksso external LLM latency
+never blocks upstream HTTP callers.
+TC-03
+SHA-256
+Signature
+Deduplication
+Triage
+Orchestrator,
+Cache Service
+Service name, normalized message, and stack trace are
+hashed via SHA-256. Cache hits return cached RCA re-
+sults in<10 ms; cache misses invoke Groq LLM once
+and populate the cache.
+TC-04
+Incident Lifecycle
+& Telemetry
+SRE Operator,
+Incident
+Database
+Incidents persist in SQLite with initial statusOpen,
+transition toInvestigatingupon triage, and can be
+markedResolvedvia the dashboard, updating live
+metrics.
+TC-05
+8
+--- PAGE 10 ---
+Chapter 3
+Design Phase
+The system design models follow standard UML 2.5 notation [1] and reflect the asynchronous
+Python/FastAPI backend architecture.
+3.1 Database and Workflow Execution Design
+Table 3.1 details the primary relational attributes ofIncidentModelimplemented via SQLAlchemy
+ORM on SQLite, while Figure 3.1 illustrates the detailed background worker branching logic
+(HTTP 422 validation guard,INFO/WARNINGfast-path, SHA-256 cache hit/miss branches, and
+severity-gated webhook dispatch).
+Table 3.1:Relational schema forincidents(IncidentModel)
+Column TypeDescription
+id Integer (PK)Auto-incrementing unique incident identifier.
+signature_hash String
+(Indexed)
+Deterministic SHA-256 hash of service, message, and normal-
+ized stack trace.
+service_name StringName of the originating microservice (e.g.,
+payment-service).
+severity StringSeverity level (INFO,WARNING,ERROR,CRITICAL).
+status StringIncident workflow state (Open,Investigating,Resolved).
+message TextPrimary exception or error message string.
+stack_trace TextFull multi-line exception stack trace.
+root_cause TextAI-synthesized explanation of the underlying failure.
+suggested_fix TextActionable remediation steps or code fix recommended by the
+LLM.
+created_at DateTimeUTC timestamp recorded upon initial incident ingestion.
+9
+--- PAGE 11 ---
+UCS503 – Software Engineering Lab AI-Driven SRE Log Triage
+Figure 3.1:Detailed Ingestion and Background Triage Worker Execution Flow
+3.2 Sequence Diagram
+Figure 3.2 depicts the time-ordered message sequence inside Process P4 (AI Triage & Root
+Cause Analysis). Using UMLaltandparfragments, the diagram contrasts theCache Hit
+path (steps 4–5, skipping LLM inference entirely) against theCache Misspath (steps 6–14,
+querying the external LLM service, generating the RCA report and remediation suggestions,
+and concurrently persisting to cache and notifying Incident Management).
+10
+--- PAGE 12 ---
+UCS503 – Software Engineering Lab AI-Driven SRE Log Triage
+Figure 3.2:Autonomous AI-Driven SRE Log Triage – Sequence Diagram
+3.3 Collaboration Diagram
+Figure 3.3 illustrates the structural links and numbered message flow among runtime objects:
+TrafficSimulator,IngestionGateway,LogPayload,TelemetryRegistry,IncidentDatabase,
+IncidentPipeline,CacheService,LLMTriageService,WebhookDispatcher, and theDashboard
+operated by the On-call Engineer.
+Figure 3.3:Autonomous AI-Driven SRE Log Triage – Collaboration Diagram
+3.4 Class Diagram
+Figure 3.4 presents the object-oriented class structure across the application layers, showing Py-
+dantic models (LogEntry,RCAResult), enumerations (LogLevel,Severity,IncidentStatus),
+11
+--- PAGE 13 ---
+UCS503 – Software Engineering Lab AI-Driven SRE Log Triage
+service classes (TriageOrchestrator,CacheService,LLMTriageService,WebhookDispatcher),
+the persistence repository (IncidentRepository,IncidentModel), and theDashboardclient.
+Figure 3.4:Autonomous AI-Driven SRE Log Triage – UML Class Diagram
+12
+--- PAGE 14 ---
+Chapter 4
+Implementation
+4.1 Deployment Architecture
+Figure 4.1 illustrates the physical and logical deployment topology. The Client Machine runs
+the HTML5/Tailwind CSS dashboard in a web browser, polling/api/v1/incidentsand
+/api/v1/metricsevery 3000 ms. The Application Server hosts the Python Uvicorn ASGI
+runtime executing the FastAPI ingestion gateway, background triage pipeline, SQLAlchemy
+database layer, and signature cache, while communicating over HTTPS with Groq Cloud and
+Slack/Discord webhook endpoints.
+Figure 4.1:Autonomous AI-Driven SRE Log Triage – UML Deployment Diagram
+4.2 Application Modules and Tech Stack
+The backend and frontend are implemented using Python 3.13, FastAPI, SQLAlchemy ORM,
+Groq SDK, and Tailwind CSS [2, 3, 4, 5]. Table 4.1 summarizes the project directory and
+module responsibilities.
+13
+--- PAGE 15 ---
+UCS503 – Software Engineering Lab AI-Driven SRE Log Triage
+Table 4.1:Implemented application modules and responsibilities
+File / ModuleResponsibility
+app/main.pyFastAPI application entry point, REST API routes (/api/v1/logs,/metrics,
+/incidents), and cookie-based session authentication (/login,/logout).
+app/database.pySQLAlchemy engine configuration (sqlite:///./incidents.db) and
+dependency-injected session factory (get_db).
+app/models.pyRelational ORM definition (IncidentModel) with indexed SHA-256 signature
+lookups.
+app/schemas.pyPydantic v2 validation contracts (LogPayload,IncidentResponse,
+MetricsResponse).
+app/services/ai_service.pyGroq SDK integration (openai/gpt-oss-120b/20b) with regex JSON saniti-
+zation for structured RCA extraction.
+app/services/cache.pyStack trace normalization, SHA-256 signature generation, and sub-10 ms in-
+memory cache lookup with hit/miss telemetry counters.
+app/services/alerting.pySeverity-gated webhook dispatcher for Slack and Discord with duplicate alert
+suppression.
+app/templates/login.htmlAuthenticated SRE operator login interface.
+app/templates/index.htmlReal-time dark-mode telemetry dashboard with 3-second polling, search/status
+filtering, and interactive incident resolution controls.
+scripts/log_generator.pySynthetic microservice traffic simulator emitting realistic error bursts across
+multiple services.
+scripts/benchmark.pyAsynchronous load testing harness built withhttpxto evaluate ingestion
+throughput and tail latency.
+14
+--- PAGE 16 ---
+Chapter 5
+Testing and Performance Evaluation
+5.1 Automated Integration Test Suite (pytest)
+To verify pipeline correctness without consuming external LLM API tokens, an automated in-
+tegration suite (tests/test_pipeline.py) was implemented usingpytestand FastAPI’s
+TestClient[6]. All 5 integration tests execute in2.23 secondswith a100% pass rate(Ta-
+ble 5.1).
+Table 5.1:Automated integration test cases intests/test_pipeline.py
+Test IDTest FunctionVerification Objective Result
+TC-01test_ingest_valid_logVerifies valid JSON payloads sent toPOST
+/api/v1/logsreturn HTTP 200/202 with an in-
+cident acknowledgment ID.
+Pass
+TC-02test_ingest_invalid_schemaSends malformed payloads missing mandatory fields to
+verify Pydantic rejects invalid inputs with HTTP 422.
+Pass
+TC-03test_async_triage_workerConfirms log ingestion returns non-blockingly while
+delegating LLM inference to background workers.
+Pass
+TC-04test_cache_deduplicationSubmits identical stack traces consecutively to confirm
+matching SHA-256 hashes trigger a cache hit and by-
+pass redundant LLM calls.
+Pass
+TC-05test_incident_lifecycleValidatesGET /api/v1/metricscounters and
+database persistence acrossOpen→Investigating
+→Resolvedtransitions.
+Pass
+5.2 High-Load Stress Benchmark (scripts/benchmark.py)
+System concurrency, throughput, and latency boundaries were evaluated using an asynchronous
+load generator built on Pythonhttpx.AsyncClient, dispatching 200 concurrent log ingestion
+payloads against the FastAPI gateway. Table 5.2 summarizes the empirical performance results.
+15
+--- PAGE 17 ---
+UCS503 – Software Engineering Lab AI-Driven SRE Log Triage
+Table 5.2:Empirical system performance benchmarks
+Metric Measured Value Engineering Significance
+Ingestion Throughput150.99 req/secConfirms high-volume non-blocking ingestion ca-
+pacity on a single ASGI worker process.
+Average Ingestion Latency127.22 msEnsures upstream microservices experience mini-
+mal overhead when emitting error logs.
+P95 Tail Latency338.50 msDemonstrates predictable response times even dur-
+ing concurrent traffic bursts.
+Concurrent Success Rate100.0% (200/200)Zero dropped payloads or HTTP 500 server errors
+under burst load.
+Cache Hit RCA Resolution<10msEliminates multi-second external LLM round-trips
+for duplicate error signatures.
+Integration Suite Execution5 / 5 Passed (2.23 s)Validates end-to-end schema enforcement, worker
+delegation, and state persistence.
+5.3 Live Dashboard Validation
+Figure 5.1 shows the live authenticated SRE command center (/dashboard) displaying real-
+time KPI cards, service/status filtering controls, and active incident cards streamed from the
+backend.
+Diagram Placeholder (Upload file to render)
+image_e5a3e5.png
+Figure 5.1:Authenticated Live SRE Incident Triage Dashboard
+References
+[1] Object Management Group,OMG Unified Modeling Language (UML), Version 2.5.1,
+formal/17-12-05, December 2017.
+[2] S. Ramírez,FastAPI Framework Documentation.https://fastapi.tiangolo.com
+16
+--- PAGE 18 ---
+UCS503 – Software Engineering Lab AI-Driven SRE Log Triage
+[3] M. Bayer,SQLAlchemy – The Database Toolkit for Python.https://www.sqlalchemy.
+org
+[4] Groq, Inc.,GroqCloud API and LPU Inference Engine Documentation.https://
+console.groq.com/docs
+[5] Tailwind Labs,Tailwind CSS Documentation.https://tailwindcss.com/docs
+[6] H. Krekel et al.,pytest: Rapid Simple Testing with Python.https://docs.pytest.org
+17

@@ -4,6 +4,7 @@
   "main": "server.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
+    "check": "node --check server.js && node --check public/app.js",
     "start": "node server.js"
   },
   "repository": {
@@ -19,6 +20,9 @@
   "homepage": "https://github.com/Udaysinghbrar/SE-project#readme",
   "description": "",
   "dependencies": {
-    "express": "^5.2.1"
+    "bcryptjs": "^3.0.3",
+    "dotenv": "^18.0.9",
+    "express": "^5.2.1",
+    "mysql2": "^3.24.6"
   }
 }

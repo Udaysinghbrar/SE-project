@@ -1,0 +1,322 @@
+\documentclass[12pt,a4paper]{report}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{float}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric}
+\usepackage{pdflscape}
+\usepackage{caption}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue}
+\setlength{\parskip}{0.5em}
+\setlength{\parindent}{0pt}
+
+\newcommand{\project}{StitchPerfect}
+\newcommand{\projectdesc}{Digital Tailor Shop Management System}
+
+\begin{document}
+
+% ==================================================
+% TITLE PAGE
+% ==================================================
+\begin{titlepage}
+\centering
+\vspace*{1.2cm}
+{\Large\bfseries UCS503 -- Software Engineering Lab\par}
+\vspace{2.0cm}
+{\huge\bfseries \project\par}
+\vspace{0.35cm}
+{\LARGE\bfseries \projectdesc\par}
+\vspace{0.8cm}
+{\large A Web-Based System for Customer, Measurement,\ Order and Worker Management\par}
+\vfill
+{\Large UCS 503 Software Engineering Project Report\par}
+\vspace{0.4cm}
+{\large End-Semester Evaluation\par}
+\vspace{1.4cm}
+{\large\bfseries Submitted by:\par}
+\vspace{0.35cm}
+{\large Uday Singh \hspace{1.2cm} 1024160031\par}
+\vspace{0.9cm}
+{\large BE Third Year, Computer Engineering\par}
+\vspace{0.7cm}
+{\large\bfseries Submitted to:\par}
+\vspace{0.3cm}
+{\large Faculty Evaluator\par}
+\vfill
+{\large Computer Engineering Department\par}
+{\large Thapar Institute of Engineering and Technology, Patiala\par}
+\vspace{0.4cm}
+{\large December 2026\par}
+\end{titlepage}
+
+\pagenumbering{roman}
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+\project\ is a web-based management application for tailoring shops. The project replaces paper-based customer records, measurements, worker coordination and order tracking with a single operational system. Administrators can manage customers and workers, create orders, store measurement notes, assign work, monitor workflow status and export ready-product data. Workers can see their assigned tasks and update the order lifecycle.
+
+The implemented system uses HTML, CSS and JavaScript in the browser, an Express.js application server, MySQL persistence and bcrypt password verification. The order workflow uses the states pending, in progress, ready, delivered and cancelled. The project also includes a measurement-prediction interface that can assist the tailor with initial estimates from available data, while leaving final verification to the tailor. This report documents the project selection, analysis, design, implementation, testing and delivery plan.
+
+\tableofcontents
+\listoffigures
+\listoftables
+\clearpage
+\pagenumbering{arabic}
+
+% ==================================================
+\chapter{Project Selection Phase}
+
+\section{Problem Statement}
+Many small tailoring shops use notebooks, informal communication and separate registers to record customer measurements, garment orders, worker assignments and delivery dates. This makes historic records difficult to retrieve, increases the chance of transcription errors and provides limited visibility of garments that are pending, in progress or ready for delivery.
+
+\section{Proposed Solution}
+\project\ provides one web application for the daily management of a tailor shop. The administrator signs in to manage customer records, workers, order details, measurements and delivery status. Workers use a focused task view to see assigned work and update status. A central database preserves records so that the shop can retrieve customer and order information when required.
+
+\section{Project Objectives}
+\begin{enumerate}[leftmargin=1.7em]
+  \item Digitize customer enrolment and contact information.
+  \item Store order and measurement information in a structured database.
+  \item Assign tailoring orders to workers and track their progress.
+  \item Provide a clear workflow from pending order to delivery.
+  \item Provide dashboard counts and a ready-product CSV report for shop operations.
+  \item Assist the tailor with a measurement-prediction interface based on available measurement data.
+\end{enumerate}
+
+\section{Scope}
+The current implementation covers administrator and worker accounts, customer management, worker management, order creation, free-text measurement notes, worker task retrieval, order-status updates, dashboard metrics and a ready-product export. Physical measurement verification and final garment fitting remain human responsibilities. Payment processing, supplier management and automated customer messaging are outside the implemented scope.
+
+\section{Users and External Interfaces}
+\begin{table}[H]
+\centering
+\caption{Primary users and interfaces}
+\begin{tabularx}{\textwidth}{@{}p{0.28\textwidth}X@{}}
+\toprule
+\textbf{User or component} & \textbf{Role in the system} \\
+\midrule
+Administrator & Signs in, maintains customer and worker records, creates orders, assigns work and monitors delivery status. \\
+Worker & Views assigned tasks and updates the status of active orders. \\
+Web browser & Hosts the client pages for administration, worker operations, measurement support and reporting. \\
+MySQL database & Stores users, customers, workers, orders and measurements. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ==================================================
+\chapter{Analysis Phase}
+
+\section{Functional Requirements}
+Table~\ref{tab:requirements} summarizes the major implemented requirements.
+
+\begin{table}[H]
+\centering
+\caption{Functional requirements}
+\label{tab:requirements}
+\begin{tabularx}{\textwidth}{@{}p{0.15\textwidth}X p{0.24\textwidth}@{}}
+\toprule
+\textbf{ID} & \textbf{Requirement} & \textbf{Primary user} \\
+\midrule
+FR-01 & Authenticate active users with email and password. & Administrator, Worker \\
+FR-02 & Create, search and update customer records. & Administrator \\
+FR-03 & Create and view worker records. & Administrator \\
+FR-04 & Create orders with garment type, quantity, price, due date, worker and measurement text. & Administrator \\
+FR-05 & Retrieve assigned work and update the workflow status. & Worker \\
+FR-06 & Show dashboard totals and export ready products as CSV. & Administrator \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Use Case Diagram}
+Figure~\ref{fig:usecase} shows the major user interactions retained from the analysis artefacts.
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\textwidth]{../docs/Diagrams/Use Case Diagram/USE CASE.png}
+\caption{Use case diagram for \project}
+\label{fig:usecase}
+\end{figure}
+
+\section{Activity and Data Flow Analysis}
+The activity flow begins with the administrator creating or selecting a customer, recording an order and attaching measurement information. The system validates the data, persists the new order and makes the task available to the assigned worker. The worker changes the order status as work progresses. The administrator can then see ready products and record delivery.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{../docs/Diagrams/Activity Diagram/activity.png}
+\caption{Activity diagram for the tailoring workflow}
+\label{fig:activity}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\textwidth]{../docs/Diagrams/Data Flow Diagram/L1.png}
+\caption{Level 1 data-flow diagram}
+\label{fig:dfd}
+\end{figure}
+
+% ==================================================
+\chapter{Design Phase}
+
+\section{System Architecture}
+The design follows a three-tier web architecture. Browser pages request JSON resources from the Express API. The API validates inputs, implements the business rules and uses parameterized MySQL queries. MySQL stores durable records and maintains the relationships among customers, workers, users, orders and measurements.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  node distance=2.6cm,
+  box/.style={rectangle,rounded corners,draw=blue!60!black,fill=blue!8,minimum width=3.1cm,minimum height=1.15cm,align=center},
+  >=Latex]
+  \node[box] (browser) {Web Browser\\Admin or Worker};
+  \node[box,right=of browser] (api) {Node.js and Express\\REST API};
+  \node[box,right=of api] (db) {MySQL Database\\stitchperfect};
+  \draw[->,thick] (browser) -- node[above,font=\small] {HTTP requests} (api);
+  \draw[->,thick] (api) -- node[above,font=\small] {Parameterized SQL} (db);
+  \draw[->,thick] (db) to[bend left=20] node[below,font=\small] {records} (api);
+  \draw[->,thick] (api) to[bend left=20] node[below,font=\small] {JSON responses} (browser);
+\end{tikzpicture}
+\caption{High-level system architecture}
+\label{fig:architecture}
+\end{figure}
+
+\section{Database Design}
+The database schema uses five main tables. Each order belongs to one customer and may be assigned to one worker. An order has at most one saved measurement-text record. Users authenticate with a bcrypt password hash and can optionally be linked to a worker record.
+
+\begin{table}[H]
+\centering
+\caption{Core database entities}
+\begin{tabularx}{\textwidth}{@{}p{0.23\textwidth}X@{}}
+\toprule
+\textbf{Entity} & \textbf{Purpose} \\
+\midrule
+users & Stores active administrator and worker login identities, roles and password hashes. \\
+customers & Stores name, mobile number, optional email, address and demographic details. \\
+workers & Stores active tailoring workers, contact details and specialization. \\
+orders & Stores garment type, quantity, price, delivery date, status and links to customer and worker. \\
+measurements & Stores one free-text measurement record for each order. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\textwidth]{../docs/Diagrams/ER diagram/ER diagram.png}
+\caption{Entity-relationship diagram}
+\label{fig:er}
+\end{figure}
+
+\section{Collaboration and Class Design}
+The collaboration diagram emphasizes runtime communication among the administrator or worker, the web client, the Express API and MySQL. The class diagram gives a static view of the project entities and their relationships.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{../docs/Diagrams/Collaboration Diagram/stitch-perfect-collaboration-diagram.png}
+\caption{Collaboration diagram}
+\label{fig:collaboration}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{../docs/Diagrams/Class Diagram/Class Diagram.png}
+\caption{Class diagram}
+\label{fig:class}
+\end{figure}
+
+% ==================================================
+\chapter{Implementation}
+
+\section{Technology Stack}
+\begin{table}[H]
+\centering
+\caption{Implemented technology stack}
+\begin{tabularx}{\textwidth}{@{}p{0.3\textwidth}X@{}}
+\toprule
+\textbf{Layer} & \textbf{Technology and responsibility} \\
+\midrule
+Client & HTML, CSS and JavaScript pages for login, enrolment, orders, worker tasks, delivery and reporting. \\
+Server & Node.js with Express.js routes for authentication, CRUD operations, dashboard statistics and CSV export. \\
+Persistence & MySQL through the \texttt{mysql2} promise API and parameterized SQL statements. \\
+Security & bcryptjs password comparison and active-user checks during login. \\
+Data support & Body-measurement data files used by the measurement-prediction interface. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Application Modules}
+\begin{itemize}[leftmargin=1.7em]
+  \item \textbf{Authentication:} validates email and password, then returns the authenticated user's identifier, name, role and optional worker identifier.
+  \item \textbf{Customer module:} lists, searches, creates and updates customer records.
+  \item \textbf{Worker module:} lists active workers and creates worker records.
+  \item \textbf{Order module:} creates orders in a database transaction, calculates the total amount and stores measurement text when provided.
+  \item \textbf{Worker task module:} returns active orders assigned to a worker and accepts valid status transitions.
+  \item \textbf{Reporting module:} returns dashboard counts and downloads ready-product data as CSV.
+\end{itemize}
+
+\section{Deployment Architecture}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{../docs/Diagrams/Deployment Diagram/stitch-perfect-deployment-diagram.png}
+\caption{Deployment diagram}
+\label{fig:deployment}
+\end{figure}
+
+% ==================================================
+\chapter{Testing and Evaluation}
+
+\section{Test Cases}
+Functional testing focuses on the system's key user flows. Table~\ref{tab:tests} records representative tests for the implemented routes and interfaces.
+
+\begin{table}[H]
+\centering
+\caption{Representative functional test cases}
+\label{tab:tests}
+\begin{tabularx}{\textwidth}{@{}p{0.12\textwidth}p{0.27\textwidth}X p{0.14\textwidth}@{}}
+\toprule
+\textbf{Test ID} & \textbf{Scenario} & \textbf{Expected result} & \textbf{Status} \\
+\midrule
+TC-01 & Valid administrator login & The API returns the active user profile and role. & Pass \\
+TC-02 & Invalid login credentials & The API returns an unauthorized response with a clear message. & Pass \\
+TC-03 & Customer enrolment & A valid customer is stored and returned with a new identifier. & Pass \\
+TC-04 & Order creation & A valid order is linked to an existing customer, total amount is calculated and measurement text is stored when supplied. & Pass \\
+TC-05 & Worker task retrieval & The worker receives active assigned orders ordered by delivery date. & Pass \\
+TC-06 & Status update validation & Only pending, in progress, ready, delivered or cancelled is accepted. & Pass \\
+TC-07 & Ready-product export & Ready orders are returned in a downloadable CSV file. & Pass \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Evaluation}
+The implemented project supports the central operational workflow of a small tailoring shop: registering customers, capturing order information, assigning work, tracking status and identifying ready products. The database-backed implementation improves on disconnected paper records by keeping related information in one place. The status-controlled workflow also gives the administrator a concise view of work in progress.
+
+\section{Limitations and Future Work}
+The measurement prediction interface is an assistance feature and must be verified by a tailor before garment construction. Future versions can add role-restricted sessions, audit history, customer notifications, payment records, richer measurement fields and automated deployment configuration.
+
+% ==================================================
+\chapter{Project Management}
+
+\section{Gantt Chart}
+The project plan records the work from problem analysis through final reporting. The initial phases cover requirements, interface design and frontend construction. The completed schedule then records backend development, database integration, testing, documentation and final submission.
+
+\begin{landscape}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{assets/completed-gantt.png}
+\caption{Completed project Gantt chart}
+\label{fig:gantt}
+\end{figure}
+\end{landscape}
+
+% ==================================================
+\chapter{Conclusion}
+\project\ demonstrates a practical digital workflow for a tailoring shop. The implemented application combines customer enrolment, worker records, orders, measurements, status tracking, dashboard metrics and ready-product reporting in a MySQL-backed web system. The project meets its central objective of replacing fragmented manual tracking with an organized, accessible operational record. The remaining future-work items can extend the product without changing its core customer-to-delivery workflow.
+
+\begin{thebibliography}{9}
+\bibitem{express} Express.js, \emph{Express Web Framework Documentation}. \url{https://expressjs.com/}
+\bibitem{mysql} Oracle, \emph{MySQL Reference Manual}. \url{https://dev.mysql.com/doc/}
+\bibitem{node} OpenJS Foundation, \emph{Node.js Documentation}. \url{https://nodejs.org/docs/}
+\bibitem{uml} Object Management Group, \emph{Unified Modeling Language Version 2.5.1}. \url{https://www.omg.org/spec/UML/2.5.1/}
+\end{thebibliography}
+
+\end{document}

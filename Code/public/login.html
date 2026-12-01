@@ -58,9 +58,11 @@
       <p class="help">Need help accessing your account? <a href="#">Contact your manager</a></p>
     </div></section>
   </main>
+  <script src="app.js"></script>
   <script>
     document.getElementById('login-form').addEventListener('submit', function (event) {
       event.preventDefault();
+      if (window.__backendLogin) return;
       if (!this.checkValidity()) { document.getElementById('error').style.display = 'block'; return; }
       localStorage.setItem('workerName', document.getElementById('email').value.split('@')[0].replace(/(^|\.)\w/g, c => c.toUpperCase()).replace('.', ' '));
       window.location.href = 'worker-dashboard.html';
