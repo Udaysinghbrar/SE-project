@@ -116,6 +116,65 @@
 
 ---
 
+## Week 11 (Oct 12 - Oct 18): Post-Implementation Review & Quality Checks
+
+- Reviewed the completed frontend pages to confirm that navigation, forms, tables, and status displays were consistent.
+- Verified the main API routes against the customer, worker, order, dashboard, and reporting workflows.
+- Rechecked database relationships and validation rules to ensure that customer, worker, order, and measurement records remained linked correctly.
+- Reviewed authentication and error messages for usability during login and data-entry tasks.
+- Consolidated the implementation files, database schema, and setup instructions for project demonstration.
+
+---
+
+## Week 12 (Oct 19 - Oct 25): Test-Case Review & Refinement
+
+- Revisited the documented functional test cases for valid and invalid login, customer enrolment, order creation, worker task retrieval, status updates, and ready-product export.
+- Checked that order totals, delivery dates, assigned workers, and measurement notes were handled correctly in the order workflow.
+- Reviewed the permitted order states to ensure that only pending, in-progress, ready, delivered, and cancelled values are accepted.
+- Refined project notes and screenshots used to explain the working modules during review.
+- Confirmed that the measurement-prediction feature is presented as an initial estimate and requires tailor verification.
+
+---
+
+## Week 13 (Oct 26 - Nov 1): Report Consolidation & Diagram Verification
+
+- Reviewed the final report for alignment between the requirements, diagrams, implementation, and test cases.
+- Verified that the use-case, activity, DFD, class, sequence, collaboration, ER, and deployment diagrams represent the completed system workflow.
+- Updated the project-management section with the completed Gantt chart and final phase information.
+- Organized the technical documentation to clearly describe the HTML, JavaScript, Express.js, MySQL, and bcrypt-based implementation.
+- Reviewed the stated scope, limitations, and possible future enhancements of StitchPerfect.
+
+---
+
+## Week 14 (Nov 2 - Nov 8): Demonstration Preparation & Final Validation
+
+- Prepared the application flow for demonstration, beginning with login and continuing through customer enrolment, order creation, worker assignment, status tracking, and ready-product reporting.
+- Checked the local setup procedure, including database initialization, environment configuration, dependency installation, and application startup.
+- Verified the seeded administrator account and documented its use for demonstration purposes.
+- Reviewed the dashboard metrics and CSV export so that the reporting features could be demonstrated clearly.
+- Ensured that project files, diagrams, reports, and source code were organized for final evaluation.
+
+---
+
+## Week 15 (Nov 9 - Nov 15): Final Submission Readiness
+
+- Conducted a final review of the source code, database schema, project report, test-case report, presentation material, and Gantt chart.
+- Confirmed that the completed system supports the core tailor-shop workflow from customer record creation to garment delivery tracking.
+- Checked that the project documentation includes installation guidance, API coverage, testing outcomes, limitations, and future work.
+- Prepared the final project materials for submission and assessment.
+- Recorded the project as complete, with future enhancements identified separately from the delivered scope.
+
+---
+
+## Week 16 (Nov 16 - Nov 17): Submission Follow-up & Project Closure
+
+- Performed a final availability check of the submitted reports, diagrams, source code, and database files.
+- Retained the project structure and setup documentation so that the system can be demonstrated or extended later.
+- Reviewed the completed work against the original objective of digitizing customer measurements, orders, worker coordination, and delivery tracking.
+- Closed the journal period on 17 November with StitchPerfect completed and documented.
+
+---
+
 ## Current Project Status
 
 | Component | Status |
