@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.shape.Line?>
+<?import javafx.scene.shape.Rectangle?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="516.0" prefWidth="687.0" style="-fx-background-color: #5DADE2;" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.javaprojecttailoer.taioler.AdminDashbord">
+   <children>
+      <AnchorPane prefHeight="516.0" prefWidth="195.0" style="-fx-background-color: #3BA8DC;">
+         <children>
+            <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#2d91bf" height="46.0" layoutY="47.0" stroke="#3ba8dc" strokeType="INSIDE" width="195.0" />
+            <Label layoutX="45.0" layoutY="61.0" text="Customer Enrolment" textFill="WHITE">
+               <font>
+                  <Font name="Al Tarikh Regular" size="14.0" />
+               </font>
+            </Label>
+
+            <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#2d91bf" height="46.0" layoutY="93.0" stroke="#3ba8dc" strokeType="INSIDE" width="195.0" />
+            <Label layoutX="48.0" layoutY="107.0" text="Measurements" textFill="WHITE">
+               <font>
+                  <Font name="Al Tarikh Regular" size="14.0" />
+               </font>
+            </Label>
+
+            <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#2d91bf" height="46.0" layoutY="140.0" stroke="#3ba8dc" strokeType="INSIDE" width="195.0" />
+            <Label layoutX="48.0" layoutY="154.0" text="Measurement Explorer" textFill="WHITE">
+               <font>
+                  <Font name="Al Tarikh Regular" size="14.0" />
+               </font>
+            </Label>
+
+            <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#2d91bf" height="46.0" layoutY="186.0" stroke="#3ba8dc" strokeType="INSIDE" width="195.0" />
+            <Label layoutX="48.0" layoutY="200.0" text="Worker Console" textFill="WHITE">
+               <font>
+                  <Font name="Al Tarikh Regular" size="14.0" />
+               </font>
+            </Label>
+
+            <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#2d91bf" height="46.0" layoutY="281.0" stroke="#3ba8dc" strokeType="INSIDE" width="195.0" />
+            <Label layoutX="48.0" layoutY="295.0" text="Ready Products" textFill="WHITE">
+               <font>
+                  <Font name="Al Tarikh Regular" size="14.0" />
+               </font>
+            </Label>
+
+            <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#2d91bf" height="46.0" layoutY="233.0" stroke="#3ba8dc" strokeType="INSIDE" width="195.0" />
+            <Label layoutX="48.0" layoutY="247.0" text="Worker List" textFill="WHITE">
+               <font>
+                  <Font name="Al Tarikh Regular" size="14.0" />
+               </font>
+            </Label>
+
+            <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#2d91bf" height="46.0" layoutY="329.0" stroke="#3ba8dc" strokeType="INSIDE" width="195.0" />
+            <Label layoutX="46.0" layoutY="343.0" text="Order Delivery" textFill="WHITE">
+               <font>
+                  <Font name="Al Tarikh Regular" size="14.0" />
+               </font>
+            </Label>
+
+            <Button fx:id="bun1" layoutX="-3.0" layoutY="48.0" mnemonicParsing="false" onAction="#doEnrollment" opacity="0.0" prefHeight="46.0" prefWidth="195.0" />
+            <Button fx:id="bun2" layoutX="-3.0" layoutY="96.0" mnemonicParsing="false" onAction="#domesurment" opacity="0.0" prefHeight="46.0" prefWidth="195.0" />
+            <Button fx:id="bun3" layoutX="-3.0" layoutY="141.0" mnemonicParsing="false" onAction="#domesureExplore" opacity="0.0" prefHeight="46.0" prefWidth="195.0" />
+            <Button fx:id="bun4" layoutX="-3.0" layoutY="187.0" mnemonicParsing="false" onAction="#doworkercon" opacity="0.0" prefHeight="46.0" prefWidth="195.0" />
+            <Button fx:id="bun5" layoutX="-2.0" layoutY="233.0" mnemonicParsing="false" onAction="#doWorkerlist" opacity="0.0" prefHeight="46.0" prefWidth="195.0" />
+            <Button fx:id="bun6" layoutX="-2.0" layoutY="281.0" mnemonicParsing="false" onAction="#doredyproducts" opacity="0.0" prefHeight="46.0" prefWidth="195.0" />
+            <Button fx:id="bun7" layoutX="-1.0" layoutY="329.0" mnemonicParsing="false" onAction="#doorderdelivery" opacity="0.0" prefHeight="46.0" prefWidth="195.0" />
+            <ImageView fitHeight="50.0" fitWidth="50.0" layoutX="117.0" layoutY="403.0">
+               <image>
+                  <Image url="@logo/output-onlinepngtools-10.png" />
+               </image>
+            </ImageView>
+            <ImageView fitHeight="50.0" fitWidth="50.0" layoutX="32.0" layoutY="401.0">
+               <image>
+                  <Image url="@logo/output-onlinepngtools-11.png" />
+               </image>
+            </ImageView>
+            <ImageView fitHeight="25.0" fitWidth="25.0" layoutX="12.0" layoutY="58.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@logo/output-onlinepngtools.png" />
+               </image>
+            </ImageView>
+            <ImageView fitHeight="25.0" fitWidth="25.0" layoutX="14.0" layoutY="104.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@logo/output-onlinepngtools-3.png" />
+               </image>
+            </ImageView>
+            <ImageView fitHeight="25.0" fitWidth="25.0" layoutX="12.0" layoutY="152.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@logo/output-onlinepngtools-4.png" />
+               </image>
+            </ImageView>
+            <ImageView fitHeight="25.0" fitWidth="25.0" layoutX="13.0" layoutY="196.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@logo/output-onlinepngtools-5.png" />
+               </image>
+            </ImageView>
+            <ImageView fitHeight="25.0" fitWidth="25.0" layoutX="14.0" layoutY="244.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@logo/output-onlinepngtools-8.png" />
+               </image>
+            </ImageView>
+            <ImageView fitHeight="25.0" fitWidth="25.0" layoutX="15.0" layoutY="292.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@logo/output-onlinepngtools-7.png" />
+               </image>
+            </ImageView>
+            <ImageView fitHeight="25.0" fitWidth="25.0" layoutX="14.0" layoutY="340.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@logo/output-onlinepngtools-9.png" />
+               </image>
+            </ImageView>
+            <Button fx:id="lg" layoutX="108.0" layoutY="394.0" mnemonicParsing="false" onAction="#dologout" opacity="0.0" prefHeight="67.0" prefWidth="61.0" />
+            <Button fx:id="info" layoutX="32.0" layoutY="394.0" mnemonicParsing="false" onAction="#doinfo" opacity="0.0" prefHeight="67.0" prefWidth="61.0" />
+            <Button fx:id="lock" layoutX="1.0" layoutY="48.0" mnemonicParsing="false" onAction="#dolock" opacity="0.0" prefHeight="424.0" prefWidth="195.0" />
+         </children>
+      </AnchorPane>
+      <Label layoutX="348.0" layoutY="-5.0" prefHeight="77.0" prefWidth="250.0" text="Admin Panel" textFill="WHITE">
+         <font>
+            <Font name="Gujarati MT" size="32.0" />
+         </font>
+      </Label>
+      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#5dade2" height="59.0" layoutX="227.0" layoutY="72.0" stroke="WHITE" strokeType="INSIDE" width="106.0" />
+      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#5dade2" height="59.0" layoutX="367.0" layoutY="72.0" stroke="WHITE" strokeType="INSIDE" width="106.0" />
+      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#5dade2" height="59.0" layoutX="505.0" layoutY="72.0" stroke="WHITE" strokeType="INSIDE" width="106.0" />
+      <Line endX="83.0" layoutX="250.0" layoutY="89.0" startX="-22.5" stroke="WHITE" />
+      <Line endX="82.0" layoutX="391.0" layoutY="89.0" startX="-22.5" stroke="WHITE" />
+      <Line endX="83.0" layoutX="528.0" layoutY="89.0" startX="-22.5" stroke="WHITE" />
+      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#2d91bf" height="16.0" layoutX="227.0" layoutY="73.0" stroke="WHITE" strokeType="INSIDE" width="106.0" />
+      <Label layoutX="230.0" layoutY="73.0" text="Orders In Process" textFill="WHITE">
+         <font>
+            <Font name="Al Tarikh Regular" size="11.0" />
+         </font>
+      </Label>
+      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#2d91bf" height="16.0" layoutX="368.0" layoutY="73.0" stroke="WHITE" strokeType="INSIDE" width="106.0" />
+      <Label layoutX="371.0" layoutY="73.0" text="Orders Received" textFill="WHITE">
+         <font>
+            <Font name="Al Tarikh Regular" size="11.0" />
+         </font>
+      </Label>
+      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#2d91bf" height="16.0" layoutX="505.0" layoutY="73.0" stroke="WHITE" strokeType="INSIDE" width="106.0" />
+      <Label layoutX="508.0" layoutY="73.0" text="Orders Delivered" textFill="WHITE">
+         <font>
+            <Font name="Al Tarikh Regular" size="11.0" />
+         </font>
+      </Label>
+      <Label fx:id="lprocess" layoutX="272.0" layoutY="92.0" text="0" textFill="WHITE">
+         <font>
+            <Font size="27.0" />
+         </font>
+      </Label>
+      <Label fx:id="lrecived" layoutX="409.0" layoutY="92.0" text="0" textFill="WHITE">
+         <font>
+            <Font size="27.0" />
+         </font>
+      </Label>
+      <Label fx:id="ldelivered" layoutX="550.0" layoutY="92.0" text="0" textFill="WHITE">
+         <font>
+            <Font size="27.0" />
+         </font>
+      </Label>
+      <PieChart fx:id="pichart" layoutX="284.0" layoutY="149.0" prefHeight="271.0" prefWidth="284.0" />
+      <TextField fx:id="lpass" layoutX="263.0" layoutY="453.0" style="-fx-background-radius: 9; -fx-border-radius: 9;" />
+      <Button layoutX="438.0" layoutY="452.0" mnemonicParsing="false" onAction="#dounlock" prefHeight="26.0" prefWidth="70.0" style="-fx-background-color: #2d91bf;" text="Unlock " textFill="WHITE" />
+      <ImageView fitHeight="26.0" fitWidth="25.0" layoutX="640.0" layoutY="20.0">
+         <image>
+            <Image url="@logo/Refersh.png" />
+         </image>
+      </ImageView>
+      <Button layoutX="631.0" layoutY="18.0" mnemonicParsing="false" onAction="#dorefresh" opacity="0.0" prefHeight="33.0" prefWidth="41.0" />
+   </children>
+</AnchorPane>

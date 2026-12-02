@@ -72,6 +72,50 @@
 - Added activity selection diagram
 ---
 
+## Week 7 (Sep 14 - Sep 20): Backend Development & Authentication
+
+- Set up the Node.js and Express.js backend for StitchPerfect.
+- Implemented the application server, static-page delivery, request parsing, and centralized error handling.
+- Developed the administrator and worker login workflow with active-user checks.
+- Used bcrypt password comparison to avoid storing or comparing plain-text passwords.
+- Created API endpoints for customer management, worker management, and dashboard data.
+- Defined validation rules and clear error responses for incomplete or invalid requests.
+
+---
+
+## Week 8 (Sep 21 - Sep 27): Database Design & Order Workflow Integration
+
+- Designed and implemented the MySQL database schema for users, customers, workers, orders, and measurements.
+- Added primary keys, foreign-key relationships, uniqueness rules, timestamps, and indexes for the main operational records.
+- Integrated the frontend with backend APIs for customer enrolment, worker records, and order creation.
+- Implemented order assignment, measurement-note storage, delivery dates, and automatic total-amount calculation.
+- Used database transactions for order and measurement creation to preserve data consistency.
+- Implemented controlled order-status updates for pending, in-progress, ready, delivered, and cancelled orders.
+
+---
+
+## Week 9 (Sep 28 - Oct 4): Reporting, Prediction Support & Functional Testing
+
+- Completed the worker task view so workers can retrieve their assigned active orders by delivery date.
+- Added dashboard statistics for customers, active orders, ready products, and delivered-order revenue.
+- Implemented ready-product reporting with downloadable CSV export.
+- Integrated the measurement-prediction interface as a supporting tool; final measurements remain subject to tailor verification.
+- Performed functional testing of login, customer enrolment, order creation, worker task retrieval, status validation, and ready-product export.
+- Reviewed validation and error-handling behavior for invalid credentials, missing inputs, unavailable records, and database errors.
+
+---
+
+## Week 10 (Oct 5 - Oct 11): Documentation, Final Review & Submission
+
+- Prepared the final project report covering analysis, design, implementation, testing, deployment architecture, and future scope.
+- Compiled the completed Gantt chart and incorporated the project diagrams into the final documentation.
+- Prepared the test-case report and recorded the outcomes of the core functional test scenarios.
+- Reviewed the end-to-end workflow from customer enrolment through order assignment, production status, ready-product reporting, and delivery.
+- Documented local setup instructions, database initialization steps, API routes, and the seeded administrator account for demonstration.
+- Finalized the StitchPerfect project for submission.
+
+---
+
 ## Current Project Status
 
 | Component | Status |
@@ -80,7 +124,8 @@
 | UI/UX Design | ✅ Completed |
 | Frontend Development | ✅ Completed |
 | System Diagrams | ✅ Completed |
-| Backend Development | 🔄 Pending |
-| Database Integration | 🔄 Pending |
-| Frontend-Backend Integration | 🔄 Pending |
-| Testing | 🔄 Pending |
+| Backend Development | ✅ Completed |
+| Database Integration | ✅ Completed |
+| Frontend-Backend Integration | ✅ Completed |
+| Testing | ✅ Completed |
+| Final Documentation & Submission | ✅ Completed |

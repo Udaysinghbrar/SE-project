@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="586.0" prefWidth="712.0" style="-fx-background-color: #5DADE2;" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.javaprojecttailoer.taioler.MesurementExplorer">
+   <children>
+      <Label layoutX="228.0" layoutY="21.0" text="Measurement Explorer" textFill="WHITE">
+         <font>
+            <Font size="28.0" />
+         </font>
+      </Label>
+      <ComboBox fx:id="orderstat" layoutX="71.0" layoutY="97.0" onAction="#showorder" prefWidth="150.0" />
+      <ComboBox fx:id="workerl" layoutX="256.0" layoutY="97.0" onAction="#showworker" prefWidth="150.0" />
+      <Label layoutX="71.0" layoutY="70.0" text="Order Status" textFill="WHITE">
+         <font>
+            <Font size="17.0" />
+         </font>
+      </Label>
+      <Label layoutX="256.0" layoutY="70.0" text="Worker" textFill="WHITE">
+         <font>
+            <Font size="17.0" />
+         </font>
+      </Label>
+      <TextField fx:id="lallorder" layoutX="439.0" layoutY="97.0" />
+      <Label layoutX="439.0" layoutY="70.0" text="All Orders Of Customer" textFill="WHITE">
+         <font>
+            <Font size="17.0" />
+         </font>
+      </Label>
+      <TableView fx:id="table" layoutX="42.0" layoutY="154.0" prefHeight="364.0" prefWidth="637.0" />
+      <Button layoutX="212.0" layoutY="539.0" mnemonicParsing="false" onAction="#doShowAll" style="-fx-background-color: #2471A3;" text="ShowAll" textFill="WHITE" />
+      <Button layoutX="303.0" layoutY="539.0" mnemonicParsing="false" onAction="#doExport" style="-fx-background-color: #2471A3;" text="Export To Excel" textFill="WHITE" />
+      <Button layoutX="610.0" layoutY="96.0" mnemonicParsing="false" onAction="#dofetch" style="-fx-background-color: #2471A3;" text="Fetch" textFill="WHITE" />
+   </children>
+</AnchorPane>
